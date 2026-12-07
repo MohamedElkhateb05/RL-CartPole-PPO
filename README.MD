@@ -35,7 +35,7 @@ flowchart LR
 | :--- | :--- | :--- |
 | **PPO Training (`PPO_1` & `PPO_2`)** | `PPO("MlpPolicy")`, `20,000` timesteps | Value loss stabilized around **39–53** |
 | **PPO Early Stopping (`PPO_3`)** | `PPO("MlpPolicy")` + `EvalCallback` (`eval_freq=10000`) | **408.0** `eval/mean_reward` (stopped early at **10,000** steps) |
-| **DQN Baseline (`DQN_1`)** | `DQN("MlpPolicy")`, default hyperparameters, `20,000` timesteps | **~9.2** `eval/mean_reward` (TD loss converged near **0.01**) |
+| **DQN Baseline (`DQN_1`)** | `DQN("MlpPolicy")`, default hyperparameters, `20,000` timesteps | **~9.3** `eval/mean_reward` (TD loss converged near **0.01**) |
 | **Key Takeaway** | On-policy vs. Off-policy sample efficiency within 20k steps | **PPO** solved CartPole within 10k steps, whereas **DQN** requires smaller `target_update_interval` and longer exploration to converge |
 
 ### 📈 Training Progression
