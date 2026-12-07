@@ -38,7 +38,7 @@ A comparative Deep Reinforcement Learning implementation benchmarking **Proximal
 
 ```text
 Code/
-├── CartPole-RL.ipynb                 # Training, TensorBoard log parsing & evaluation notebook
+├── Main Course_RL.ipynb                 # Training, TensorBoard log parsing & evaluation notebook
 ├── Training/
 │   ├── Logs/                         # TensorBoard event logs
 │   │   ├── PPO_1/
