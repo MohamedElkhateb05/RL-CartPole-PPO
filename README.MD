@@ -17,6 +17,18 @@ A comparative Deep Reinforcement Learning implementation benchmarking **Proximal
 
 ---
 
+```mermaid
+flowchart LR
+    A[CartPole-v1] --> B[DummyVecEnv]
+    B --> C[PPO with MlpPolicy]
+    B --> D[DQN with MlpPolicy]
+    C --> E[Train 20k timesteps<br/>EvalCallback, stop at 190]
+    D --> F[Train 20k timesteps]
+    E --> G[evaluate_policy, 10 episodes<br/>500.0 ± 0.0]
+    F --> H[evaluate_policy, 10 episodes<br/>9.3 ± 0.64]
+    G --> I[PPO vs DQN comparison]
+    H --> I
+```
 ## 📊 Training & Evaluation Results
 
 | Metric / Stage | Configuration / Details | Result |
