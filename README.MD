@@ -16,19 +16,27 @@ A comparative Deep Reinforcement Learning implementation benchmarking **Proximal
 - **Experiment Tracking & Persistence:** TensorBoard event log extraction (`EventAccumulator`), Matplotlib multi-run comparative visualization, and serialized `.zip` model checkpoints (`Training/Models`).
 
 ---
-
 ```mermaid
 flowchart LR
     A[CartPole-v1] --> B[DummyVecEnv]
     B --> C[PPO with MlpPolicy]
     B --> D[DQN with MlpPolicy]
-    C --> E[Train 20k timesteps<br/>EvalCallback, stop at 190]
-    D --> F[Train 20k timesteps]
-    E --> G[evaluate_policy, 10 episodes<br/>500.0 ± 0.0]
-    F --> H[evaluate_policy, 10 episodes<br/>9.3 ± 0.64]
-    G --> I[PPO vs DQN comparison]
-    H --> I
+
+    C --> E[Plain PPO: train 20k timesteps]
+    E --> F[evaluate_policy, 10 episodes<br/>500.0 ± 0.0]
+
+    C --> G[PPO_3: EvalCallback<br/>eval_freq=10000<br/>StopTrainingOnRewardThreshold 190]
+    G --> H[Stopped at 10,000 timesteps]
+    H --> I[Evaluation result<br/>408.00 ± 117.74]
+
+    D --> J[Train 20k timesteps]
+    J --> K[evaluate_policy<br/>9.3 ± 0.64]
+
+    F --> L[PPO vs PPO_3 vs DQN comparison]
+    I --> L
+    K --> L
 ```
+
 ## 📊 Training & Evaluation Results
 
 | Metric / Stage | Configuration / Details | Result |
